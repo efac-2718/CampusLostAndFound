@@ -48,7 +48,7 @@ export const addItem = async ({
 
 export const subscribeToItems = (
   onData: (items: LostFoundItem[]) => void,
-  onError?: (error: Error) => void
+  onError?: (error: Error) => void,
 ): Unsubscribe => {
   const q = query(itemsCollectionRef, orderBy("createdAt", "desc"));
 
@@ -63,13 +63,13 @@ export const subscribeToItems = (
     },
     (error) => {
       if (onError) onError(error);
-    }
+    },
   );
 };
 
 export const updateItem = async (
   id: string,
-  { title, location, contact, status }: ItemInput
+  { title, location, contact, status }: ItemInput,
 ): Promise<void> => {
   const itemDocRef = doc(db, COLLECTION_NAME, id);
   await updateDoc(itemDocRef, {
@@ -82,7 +82,7 @@ export const updateItem = async (
 
 export const toggleItemStatus = async (
   id: string,
-  currentStatus: ItemStatus
+  currentStatus: ItemStatus,
 ): Promise<void> => {
   const itemDocRef = doc(db, COLLECTION_NAME, id);
   const nextStatus: ItemStatus = currentStatus === "Lost" ? "Found" : "Lost";
